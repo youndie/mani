@@ -90,5 +90,3 @@ spec:
       # его правкой чарта можно было бы, не услышав ни слова.
       terminationGracePeriodSeconds: 30
       restartPolicy: Always
-      imagePullSecrets:
-        - name: regcred
