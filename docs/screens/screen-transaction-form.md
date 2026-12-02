@@ -91,6 +91,11 @@ the field** rather than in a general message at the bottom: a disabled button wi
 left a person guessing what was expected of them. Zero is refused here too — a rule for zero moves
 nothing in the forecast.
 
+A new rule opens with the cursor already in the amount, **except in a touch browser**
+(`autoFocusOnOpen()`, `pointer: coarse` on the web). Safari on iOS opens the keyboard only for focus
+that comes from a tap: a focus set on open left a cursor without a keyboard, and the next tap on the
+field was no focus change for Compose, so the keyboard never came.
+
 ### 4.2. Income or expense
 
 Expense by default: those are entered more often. The sign comes from **this flag**, not from the

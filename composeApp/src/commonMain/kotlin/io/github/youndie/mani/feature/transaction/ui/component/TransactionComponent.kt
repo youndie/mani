@@ -536,7 +536,7 @@ internal fun TransactionComponentImpl(
         val observer = LifecycleEventObserver { lifecycleOwner, event ->
             when (event) {
                 Lifecycle.Event.ON_START -> {
-                    if (!state.edit) {
+                    if (!state.edit && autoFocusOnOpen()) {
                         coroutineScope.launch {
                             focusRequester.requestFocus()
                         }
