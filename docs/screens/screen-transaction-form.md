@@ -96,6 +96,10 @@ A new rule opens with the cursor already in the amount, **except in a touch brow
 that comes from a tap: a focus set on open left a cursor without a keyboard, and the next tap on the
 field was no focus change for Compose, so the keyboard never came.
 
+The amount asks for `KeyboardType.Decimal`, not `Number`: web Compose turns `Number` into
+`inputmode="number"`, which HTML does not have, and iOS Safari fell back to the letter keyboard. A
+comma is taken as the decimal point — the iOS decimal pad in a Russian locale types one.
+
 ### 4.2. Income or expense
 
 Expense by default: those are entered more often. The sign comes from **this flag**, not from the
