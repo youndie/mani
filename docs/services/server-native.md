@@ -115,7 +115,11 @@ through `println` to stdout, which in a container is the log.
 
 ## 5. Infrastructure and deploy
 
-* **Image:** `ghcr.io/youndie/mani-kotlin-fullstack:<mani.version>.<run number>`
+* **Image:** `ghcr.io/youndie/mani-kotlin-fullstack:<mani.version>.<run number>`, a **public**
+  package pulled without credentials. The deployment names no `imagePullSecrets`: a pull secret
+  with a revoked token makes ghcr answer 403 even for a public image, the new pod sits in
+  `ImagePullBackOff`, and the rollout keeps the old pod serving while `kubectl apply` reports
+  success — which is how builds 279–283 never reached the cluster.
 * **Manifest:** `.k8s-templates/deployment.yaml` (a template; `envsubst` substitutes the version and
   the run number, the result goes to `.k8s/` and is applied with `kubectl apply`)
 * **Liveness:** `GET /health` — **does not touch** the database, deliberately: a liveness probe that
