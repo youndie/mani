@@ -179,6 +179,18 @@ class TransactionViewModelTest : KoinTest {
         assertNull(viewModel.observe.value.runsOutShift)
     }
 
+    /** Десятичная клавиатура iOS в русской локали даёт запятую — сумма из неё не должна теряться. */
+    @Test
+    fun amountAcceptsCommaAsDecimalSeparatorTest() = runTest {
+        val viewModel: AddTransactionViewModel = get()
+        runCurrent()
+
+        viewModel.onAmountChanged("12,5")
+        runCurrent()
+
+        assertEquals("12.5", viewModel.observe.value.amount)
+    }
+
     @Test
     fun dateTest() = runTest {
         var viewModel: AddTransactionViewModel = get()

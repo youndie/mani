@@ -95,7 +95,12 @@ abstract class BaseTransactionViewModel(
         }
     }
 
-    internal fun onAmountChanged(amount: String) {
+    /**
+     * Запятая принимается как точка: десятичная клавиатура iOS в русской локали ставит именно её, и
+     * без замены дробная часть молча не вводилась бы.
+     */
+    internal fun onAmountChanged(input: String) {
+        val amount = input.replace(',', '.')
         if (amount.toDoubleOrNull() != null || amount.isEmpty()) {
             state.update { state ->
                 state.copy(amount = amount).addFutureInformation()

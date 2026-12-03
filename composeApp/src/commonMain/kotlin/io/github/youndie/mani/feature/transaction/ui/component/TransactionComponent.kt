@@ -433,8 +433,10 @@ private fun AmountField(
                     .focusRequester(focusRequester).testTag("amount"),
                 textStyle = amountStyle,
                 singleLine = true,
+                // `Decimal`, а не `Number`: веб-Compose переводит `Number` в `inputmode="number"`,
+                // которого в HTML нет, и Safari на iOS открывал буквенную клавиатуру.
                 keyboardOptions = KeyboardOptions(
-                    keyboardType = KeyboardType.Number,
+                    keyboardType = KeyboardType.Decimal,
                     imeAction = ImeAction.Next,
                 ),
                 keyboardActions = KeyboardActions(onNext = { onNext() }),
