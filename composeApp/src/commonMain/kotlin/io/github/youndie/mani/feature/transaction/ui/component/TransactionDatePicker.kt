@@ -17,7 +17,9 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import io.github.youndie.mani.theme.LocalManiFonts
@@ -40,6 +42,7 @@ fun TransactionDatePicker(
     onToggleDatePicker: () -> Unit,
     onDateSelected: (LocalDate) -> Unit,
 ) {
+    val currentOnToggleDatePicker by rememberUpdatedState(onToggleDatePicker)
     OutlinedTextField(
         value = value.orEmpty(),
         onValueChange = {
@@ -69,7 +72,7 @@ fun TransactionDatePicker(
                 LaunchedEffect(interactionSource) {
                     interactionSource.interactions.collect {
                         if (it is PressInteraction.Release) {
-                            onToggleDatePicker()
+                            currentOnToggleDatePicker()
                         }
                     }
                 }

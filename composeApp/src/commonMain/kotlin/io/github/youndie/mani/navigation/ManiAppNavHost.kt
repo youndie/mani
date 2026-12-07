@@ -71,7 +71,7 @@ fun ManiAppNavHost(
     StableNavHost(
         navController = navController,
         startDestination = startDestination,
-        modifier = Modifier.fillMaxSize().then(modifier),
+        modifier = modifier.fillMaxSize(),
     ) {
         composable(ManiScreen.Main.name) {
             MainComponent(
@@ -128,7 +128,7 @@ fun ManiAppNavHost(
         }
         composable(ManiScreen.Preload.name) {
             Box(
-                modifier.fillMaxSize()
+                Modifier.fillMaxSize()
                     .background(MaterialTheme.colorScheme.surfaceContainerLowest),
             )
         }

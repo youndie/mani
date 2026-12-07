@@ -51,6 +51,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -123,8 +124,9 @@ fun MainComponent(
     // то есть побочный эффект, а не решение экрана.
     val loggedOut = viewModel.loggedOut.collectAsStateWithLifecycle()
 
+    val currentOnLoggedOut by rememberUpdatedState(onLoggedOut)
     LaunchedEffect(loggedOut.value) {
-        if (loggedOut.value) onLoggedOut()
+        if (loggedOut.value) currentOnLoggedOut()
     }
 
     connectToAppBarState(
@@ -575,9 +577,10 @@ fun connectToAppBarState(
         }
     }
 
+    val currentOnContextMenuClosed by rememberUpdatedState(onContextMenuClosed)
     LaunchedEffect(appBarState.contextMode) {
         if (!appBarState.contextMode) {
-            onContextMenuClosed()
+            currentOnContextMenuClosed()
         }
     }
 }

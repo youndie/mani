@@ -24,6 +24,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.testTag
@@ -59,8 +60,9 @@ fun App(
         navController.popBackStack()
     },
 ) {
+    val currentOnNavHostReady by rememberUpdatedState(onNavHostReady)
     LaunchedEffect(Unit) {
-        onNavHostReady(navController)
+        currentOnNavHostReady(navController)
     }
 
     KoinApplication({
