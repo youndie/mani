@@ -8,6 +8,8 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -65,9 +67,10 @@ fun LoginComponent(appBarState: MainAppBarState, onSignupClicked: () -> Unit, on
     val viewModel = koinViewModel<AuthViewModel>()
     val state = viewModel.observe.collectAsStateWithLifecycle()
 
+    val currentOnSuccess by rememberUpdatedState(onSuccess)
     LaunchedEffect(state.value.success) {
         if (state.value.success) {
-            onSuccess()
+            currentOnSuccess()
         }
     }
 

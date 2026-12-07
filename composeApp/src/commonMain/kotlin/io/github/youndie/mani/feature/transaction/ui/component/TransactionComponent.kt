@@ -62,6 +62,7 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -559,9 +560,10 @@ internal fun TransactionComponentImpl(
         }
     }
 
+    val currentOnNavigateBack by rememberUpdatedState(onNavigateBack)
     LaunchedEffect(state.success) {
         if (state.success) {
-            onNavigateBack()
+            currentOnNavigateBack()
         }
     }
 
