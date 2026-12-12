@@ -28,10 +28,12 @@ composeCompiler {
 kotlin {
     android {
         namespace = "io.github.youndie.mani"
-        compileSdk =
-            libs.versions.android.compileSdk
-                .get()
-                .toInt()
+        compileSdk {
+            version =
+                release(libs.versions.android.compileSdk.get().toInt()) {
+                    minorApiLevel = libs.versions.android.compileSdkMinor.get().toInt()
+                }
+        }
         minSdk =
             libs.versions.android.minSdk
                 .get()
@@ -165,16 +167,6 @@ kotlin {
         iosMain.dependencies {
             implementation(libs.ktor.client.darwin)
         }
-    }
-}
-
-// The Compose/Kotlin wasm pipeline generates an app bundle that imports "./skiko.mjs"
-// at runtime, but the browser distribution Sync task does not include the skiko JS/WASM
-// glue by default. Without this, the SPA index.html fallback is served for skiko.mjs and
-// wasm instantiation fails with "function import requires a callable".
-tasks.named<Sync>("wasmJsBrowserDistribution") {
-    from(tasks.named("processSkikoRuntimeForKWasm")) {
-        include("skiko.mjs", "skiko.wasm")
     }
 }
 
