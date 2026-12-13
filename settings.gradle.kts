@@ -3,15 +3,9 @@ enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 
 pluginManagement {
     repositories {
-        google {
-            mavenContent {
-                includeGroupAndSubgroups("androidx")
-                includeGroupAndSubgroups("com.android")
-                includeGroupAndSubgroups("com.google")
-            }
-        }
-        mavenCentral()
-        gradlePluginPortal()
+        // First, and filtered: an error from any repository in front of it (Central answers GitHub
+        // runners 429) fails the plugin lookup as "was not found", with no status code, though the
+        // plugin is right here. See sborka's docs/migration.md.
         // Gradle-плагин viddik: на портале плагинов его нет, как и общих соглашений сборки.
         // Здесь это пишется руками: `pluginManagement` вычисляется до того, как применён хоть один
         // settings-плагин, — включая тот, который через него же и достают.
@@ -28,6 +22,15 @@ pluginManagement {
                 includeGroupByRegex("ru\\.workinprogress.*")
             }
         }
+        google {
+            mavenContent {
+                includeGroupAndSubgroups("androidx")
+                includeGroupAndSubgroups("com.android")
+                includeGroupAndSubgroups("com.google")
+            }
+        }
+        mavenCentral()
+        gradlePluginPortal()
     }
 }
 
