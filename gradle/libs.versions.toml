@@ -1,7 +1,7 @@
 [versions]
 # Общие соглашения сборки: координата, тулчейн, версия форматтера и репозитории. Меняет то, как
 # собираются все модули, поэтому пин обычный — как у любой другой зависимости.
-sborka = "0.5.0.144"
+sborka = "0.5.0.155"
 # Компилятора, KSP, AGP и Compose Multiplatform здесь нет: они берутся из каталога `wip`, который
 # подключает settings-плагин той же sborka. Их пара проверена там один раз на весь портфель, а свой
 # ключ рядом — второе число, которое разъезжается с общим молча.
@@ -175,3 +175,4 @@ jib = { id = "com.google.cloud.tools.jib", version.ref = "jib" }
 ktlint = { id = "org.jlleitschuh.gradle.ktlint", version.ref = "ktlintPlugin" }
 sborkaBase = { id = "io.github.youndie.sborka.base", version.ref = "sborka" }
 sborkaLint = { id = "io.github.youndie.sborka.lint", version.ref = "sborka" }
+sborkaMutation = { id = "io.github.youndie.sborka.mutation", version.ref = "sborka" }

@@ -12,6 +12,7 @@ plugins {
     // остальное в этом блоке: плагин попадает на общий classpath сборки один раз.
     alias(libs.plugins.sborkaBase) apply false
     alias(libs.plugins.sborkaLint) apply false
+    alias(libs.plugins.sborkaMutation) apply false
 }
 
 // Стиль и координата приходят из `io.github.youndie.sborka`: версия форматтера, исключение
