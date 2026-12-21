@@ -432,3 +432,19 @@ Two lessons from doing this:
 
 And the reverse: an assertion that cannot fail is not a check. An `assertEquals` on a status
 followed by an `assertTrue` derived from that same status only creates the appearance of coverage.
+### The same check, automated
+
+`server`, `server-common` and `shared` apply sborka's `io.github.youndie.sborka.mutation`
+convention: [kaputt](https://github.com/youndie/kaputt) with its version pinned by sborka. Nothing
+is instrumented until `mutationTest` is named; then the lines changed since `origin/main` are mutated
+and the module's own tests run against each mutant:
+
+```bash
+./gradlew :server-common:mutationTest -Pmutation.targets=jvm
+./gradlew :server:mutationTest -Pmutation.since=<commit>   # the lines changed since a commit
+```
+
+A module is mutated against **its own** tests: `server-common`'s routes are reached only from
+`:server`'s suite, so their mutants show up as never executed. The survivors of the first run are
+youndie/mani#209.
+
